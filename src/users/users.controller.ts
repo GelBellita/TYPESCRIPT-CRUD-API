@@ -8,16 +8,17 @@ import { userService } from './user.service';
 
 const router = Router();
 
-// 🛣 ROUTES
+
 router.get('/', getAll);
 router.get('/:id', getById);
 router.post('/', createSchema, create);
 router.put('/:id', updateSchema, update);
 router.delete('/:id', _delete);
+router.post('/authenticate', authenticateHandler);
 
 export default router;
 
-// 🔧 ROUTE HANDLERS (typed)
+
 function getAll(req: Request, res: Response, next: NextFunction): void {
   userService.getAll()
     .then((users) => res.json(users))
@@ -48,7 +49,13 @@ function _delete(req: Request, res: Response, next: NextFunction): void {
     .catch(next);
 }
 
-// 🔒 VALIDATION SCHEMAS
+function authenticateHandler(req: Request, res: Response, next: NextFunction): void {
+  const { email, password } = req.body;
+  userService.authenticate(email, password)
+    .then(user => res.json(user))
+    .catch(next);
+}
+
 function createSchema(req: Request, res: Response, next: NextFunction): void {
   const schema = Joi.object({
     title: Joi.string().required(),

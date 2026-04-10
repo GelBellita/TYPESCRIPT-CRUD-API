@@ -4,6 +4,7 @@ import cors from 'cors';
 import { errorHandler } from './_middleware/errorHandler';
 import { initialize } from './_helpers/db';
 import usersController from './users/users.controller';
+import path from 'path';
 
 const app: Application = express();
 
@@ -13,12 +14,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 // API Routes
+app.use(express.static(path.join(__dirname, '../frontend')));
 app.use('/users', usersController);
 
-// Global Error Handler (must be last)
+
 app.use(errorHandler);
 
-// Start server + initialize database
+
 const PORT = process.env.PORT || 4000;
 
 initialize()

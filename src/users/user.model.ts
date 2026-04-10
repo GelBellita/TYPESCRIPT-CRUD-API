@@ -2,6 +2,7 @@
 import { DataTypes, Model, Optional } from 'sequelize';
 import type { Sequelize } from 'sequelize';
 
+
 // Define the attributes interface
 export interface UserAttributes {
   id: number;
@@ -11,8 +12,8 @@ export interface UserAttributes {
   firstName: string;
   lastName: string;
   role: string;
-  createdAt: Date;   // ✅ ADD THIS
-  updatedAt: Date;   // ✅ ADD THIS
+  createdAt: Date;   
+  updatedAt: Date;  
 }
 
 // Define optional attributes for creation
@@ -31,8 +32,8 @@ export class User
   public firstName!: string;
   public lastName!: string;
   public role!: string;
-  public readonly createdAt!: Date;   // ✅ ADD THIS
-  public readonly updatedAt!: Date;   // ✅ ADD THIS
+  public readonly createdAt!: Date;  
+  public readonly updatedAt!: Date;   
 }
 
 // Export the model initializer function
@@ -84,7 +85,7 @@ export default function (sequelize: Sequelize): typeof User {
       sequelize,
       modelName: 'User',
       tableName: 'users',
-      timestamps: true,  // ✅ Ensure this is true (default)
+      timestamps: true,  
       defaultScope: {
         attributes: { exclude: ['passwordHash'] },
       },
@@ -97,4 +98,6 @@ export default function (sequelize: Sequelize): typeof User {
   );
 
   return User;
+  
 }
+
