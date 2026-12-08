@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: typescript-crud-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      # Demo mode: built-in SQLite database that resets when the service restarts
+      - key: DB_DIALECT
+        value: sqlite

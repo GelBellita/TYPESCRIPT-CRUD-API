@@ -21,7 +21,8 @@
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.21.0",
     "rootpath": "^0.1.2",
-    "sequelize": "^6.37.8"
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
